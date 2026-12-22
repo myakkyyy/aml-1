@@ -141,13 +141,15 @@ class Model:
         for layer in self.layers:
             layer.train = train
 
-    def predict(self, X, batch_size=500):
+    def scores(self, X, batch_size=500):
+        """Scores in eval mode, computed in small batches."""
         self.set_train(False)
-        preds = []
-        for i in range(0, len(X), batch_size):
-            preds.append(self.forward(X[i:i + batch_size]).argmax(axis=1))
+        result = [self.forward(X[i:i + batch_size]) for i in range(0, len(X), batch_size)]
         self.set_train(True)
-        return np.concatenate(preds)
+        return np.concatenate(result)
+
+    def predict(self, X):
+        return self.scores(X).argmax(axis=1)
 
 
 def softmax_with_cross_entropy(scores, y):
