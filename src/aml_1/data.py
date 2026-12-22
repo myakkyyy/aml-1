@@ -53,3 +53,16 @@ def normalize(X):
     mean = X.mean(axis=(1, 2, 3), keepdims=True)
     std = X.std(axis=(1, 2, 3), keepdims=True)
     return (X - mean) / (std + 1e-3)
+
+
+CLASS_NAMES = [
+    "speed limit 20", "speed limit 30", "speed limit 50", "speed limit 60", "speed limit 70",
+    "speed limit 80", "end of speed limit 80", "speed limit 100", "speed limit 120", "no passing",
+    "no passing for trucks", "right of way", "priority road", "yield", "stop",
+    "no vehicles", "no trucks", "no entry", "general caution", "dangerous curve left",
+    "dangerous curve right", "double curve", "bumpy road", "slippery road", "road narrows",
+    "road work", "traffic signals", "pedestrians", "children crossing", "bicycles crossing",
+    "ice and snow", "wild animals", "end of all limits", "turn right ahead", "turn left ahead",
+    "ahead only", "straight or right", "straight or left", "keep right", "keep left",
+    "roundabout", "end of no passing", "end of no passing for trucks",
+]
