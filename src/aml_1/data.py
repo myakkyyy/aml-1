@@ -45,3 +45,11 @@ def random_split(n, seed, val_size=0.2):
     idx = np.random.default_rng(seed).permutation(n)
     n_val = int(n * val_size)
     return idx[n_val:], idx[:n_val]
+
+
+def normalize(X):
+    """Every image gets mean 0 and std 1, this removes the difference in lighting."""
+    X = X.astype(np.float32) / 255
+    mean = X.mean(axis=(1, 2, 3), keepdims=True)
+    std = X.std(axis=(1, 2, 3), keepdims=True)
+    return (X - mean) / (std + 1e-3)
